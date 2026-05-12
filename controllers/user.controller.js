@@ -1,5 +1,5 @@
 const asyncHandler = require('../utils/asyncHandler');
-const ResponseHandler = require('../utils/ResponseHandler');
+const ResponseHandler = require('../utils/responseHandler');
 const User = require('../models/user.model');
 const emailService = require('../services.js/email.service');
 
