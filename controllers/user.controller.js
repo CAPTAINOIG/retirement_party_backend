@@ -43,7 +43,6 @@ const registerUser = asyncHandler(async (req, res) => {
     registeredAt: savedUser.registeredAt,
     emailSent: savedUser.emailSent
   };
-
   ResponseHandler.created(res, result, 'Successfully registered for retirement party!');
 });
 

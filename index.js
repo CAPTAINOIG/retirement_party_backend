@@ -31,7 +31,8 @@ app.get('/', (req, res) => {
       register: 'POST /api/users/register',
       getAllUsers: 'GET /api/users',
       getUserByEmail: 'GET /api/users/:email',
-      resendEmail: 'POST /api/users/resend-email'
+      resendEmail: 'POST /api/users/resend-email',
+      testEmail: 'GET /api/users/test-email'
     }
   });
 });

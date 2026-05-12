@@ -11,36 +11,6 @@ class EmailService {
     });
   }
 
-  async sendWelcomeEmail(email, username) {
-    const Captain = "https://res.cloudinary.com/dbp6ovv7b/image/upload/v1715783819/tvf5apwj5bwmwf2qjfhh.png";
-    
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: "Welcome to Captain Chat App",
-      html: `
-        <div style="background-color: rgb(4,48,64); padding: 20px; color: rgb(179,148,113); border-radius: 5px">
-          <img src="${Captain}" alt="Captain Chat Logo" style="max-width: 150px; height: 130px; margin-bottom: 20px; margin-left: 300px;">
-          <div style="text-align: center;">
-            <p style="font-size: 18px;">Hello, ${username}!</p>
-            <p style="font-size: 16px;">Welcome to Captain Chat App! We're thrilled that you've chosen to register with us.</p>
-            <p style="font-size: 16px;">If you have any questions or need assistance, feel free to reach out.</p>
-            <p style="font-size: 16px;">Thank you for joining us.</p>
-            <p style="font-size: 16px;">Best regards,</p>
-            <p style="font-size: 16px;">The Captain Chat App Team</p>
-          </div>
-        </div>
-      `,
-    };
-
-    try {
-      await this.transporter.sendMail(mailOptions);
-      console.log(`📧 Welcome email sent to ${email}`);
-    } catch (error) {
-      console.error(`❌ Failed to send welcome email to ${email}:`, error);
-      // Don't throw - email failure shouldn't break registration
-    }
-  }
 
   async sendRetirementPartyConfirmation(user) {
     const mailOptions = {
@@ -81,11 +51,24 @@ class EmailService {
     };
 
     try {
-      await this.transporter.sendMail(mailOptions);
-      console.log(`📧 Retirement party confirmation sent to ${user.email}`);
+      const result = await this.transporter.sendMail(mailOptions);
       return true;
     } catch (error) {
-      console.error(`❌ Failed to send retirement party confirmation to ${user.email}:`, error);
+      if (error.code) {
+        console.error(`❌ Error code:`, error.code);
+      }
+      return false;
+    }
+  }
+
+  // Test email connection
+  async testConnection() {
+    try {
+      await this.transporter.verify();
+      console.log('✅ Email service connection verified');
+      return true;
+    } catch (error) {
+      console.error('❌ Email service connection failed:', error);
       return false;
     }
   }
