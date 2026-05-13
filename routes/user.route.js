@@ -8,19 +8,10 @@ const {
 } = require('../controllers/user.controller');
 const emailService = require('../services.js/email.service');
 
-// @route   POST /api/users/register
-// @desc    Register user for retirement party
-// @access  Public
 router.post('/register', registerUser);
 
-// @route   GET /api/users
-// @desc    Get all registered users (admin)
-// @access  Public (should be protected in production)
 router.get('/', getAllUsers);
 
-// @route   GET /api/users/test-email
-// @desc    Test email connection
-// @access  Public
 router.get('/test-email', async (req, res) => {
   try {
     console.log('🧪 Testing email connection...');

@@ -24,6 +24,16 @@ const userSchema = new mongoose.Schema({
       'Please enter a valid email address'
     ]
   },
+  phone: {  
+    type: String,
+    required: [true, 'Work phone is required'],
+    unique: true,
+    trim: true,
+    match: [
+      /^\d{10}$/,
+      'Please enter a valid phone number'
+    ]
+  },
   company: {
     type: String,
     required: [true, 'Company is required'],
