@@ -11,7 +11,6 @@ class EmailService {
     });
   }
 
-
   async sendRetirementPartyConfirmation(user) {
     const mailOptions = {
       from: process.env.EMAIL_USER,
@@ -57,18 +56,6 @@ class EmailService {
       if (error.code) {
         console.error(`❌ Error code:`, error.code);
       }
-      return false;
-    }
-  }
-
-  // Test email connection
-  async testConnection() {
-    try {
-      await this.transporter.verify();
-      console.log('✅ Email service connection verified');
-      return true;
-    } catch (error) {
-      console.error('❌ Email service connection failed:', error);
       return false;
     }
   }

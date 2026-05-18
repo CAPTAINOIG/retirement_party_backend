@@ -18,8 +18,12 @@ class ResponseHandler {
   static badRequest(res, message = 'Bad request', errors = null) {
     return res.status(400).json({
       success: false,
-      message,
-      ...(errors && { errors })
+    //   message,
+    //   ...(errors && { errors })
+    // });
+     message: Object.values(error.errors)
+        .map(err => err.message)
+        .join(', ')
     });
   }
 
@@ -41,7 +45,7 @@ class ResponseHandler {
   static serverError(res, message = 'Internal server error') {
     return res.status(500).json({
       success: false,
-      message
+      message: error.message || message
     });
   }
 

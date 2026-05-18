@@ -26,13 +26,13 @@ const userSchema = new mongoose.Schema({
   },
   phone: {  
     type: String,
-    required: [true, 'Work phone is required'],
+    // required: [true, 'Work phone is required'],
     unique: true,
     trim: true,
     match: [
-      /^\d{10}$/,
-      'Please enter a valid phone number'
-    ]
+    /^(\+234\d{10}|0\d{10})$/,
+    'Please enter a valid Nigerian phone number'
+  ]
   },
   company: {
     type: String,

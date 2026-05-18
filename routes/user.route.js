@@ -12,45 +12,8 @@ router.post('/register', registerUser);
 
 router.get('/', getAllUsers);
 
-router.get('/test-email', async (req, res) => {
-  try {
-    console.log('🧪 Testing email connection...');
-    const isConnected = await emailService.testConnection();
-    
-    if (isConnected) {
-      res.json({
-        success: true,
-        message: 'Email service is working correctly',
-        config: {
-          service: process.env.EMAIL_SERVICE,
-          user: process.env.EMAIL_USER,
-          passConfigured: !!process.env.EMAIL_PASS
-        }
-      });
-    } else {
-      res.status(500).json({
-        success: false,
-        message: 'Email service connection failed'
-      });
-    }
-  } catch (error) {
-    console.error('❌ Email test error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Email test failed',
-      error: error.message
-    });
-  }
-});
-
-// @route   GET /api/users/:email
-// @desc    Get user by email
-// @access  Public
 router.get('/:email', getUserByEmail);
 
-// @route   POST /api/users/resend-email
-// @desc    Resend confirmation email
-// @access  Public
 router.post('/resend-email', resendEmail);
 
 module.exports = router;

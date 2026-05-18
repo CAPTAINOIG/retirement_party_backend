@@ -4,10 +4,11 @@ const User = require('../models/user.model');
 const emailService = require('../services.js/email.service');
 
 const registerUser = asyncHandler(async (req, res) => {
-  const { firstName, lastName, email, company, title } = req.body;
-  if (!firstName || !lastName || !email || !company || !title) {
+  const { firstName, lastName, email, company, title, phone } = req.body;
+  console.log('Received registration data:', req.body);
+  if (!firstName || !lastName || !email || !company || !title || !phone) {
     return ResponseHandler.badRequest(res, 'All fields are required', {
-      required: ['firstName', 'lastName', 'email', 'company', 'title']
+      required: ['firstName', 'lastName', 'email', 'company', 'title', 'phone']
     });
   }
   const existingUser = await User.findOne({ email: email.toLowerCase() });
@@ -25,7 +26,8 @@ const registerUser = asyncHandler(async (req, res) => {
     lastName: lastName.trim(),
     email: email.toLowerCase().trim(),
     company: company.trim(),
-    title: title.trim()
+    title: title.trim(),
+    phone: phone.trim()
   });
   const savedUser = await newUser.save();
   const emailSent = await emailService.sendRetirementPartyConfirmation(savedUser);
@@ -40,6 +42,7 @@ const registerUser = asyncHandler(async (req, res) => {
     email: savedUser.email,
     company: savedUser.company,
     title: savedUser.title,
+    phone: savedUser.phone,
     registeredAt: savedUser.registeredAt,
     emailSent: savedUser.emailSent
   };
@@ -58,6 +61,7 @@ const getAllUsers = asyncHandler(async (req, res) => {
       fullName: user.fullName,
       email: user.email,
       company: user.company,
+      phone: user.phone,
       title: user.title,
       registeredAt: user.registeredAt,
       emailSent: user.emailSent,
@@ -80,6 +84,7 @@ const getUserByEmail = asyncHandler(async (req, res) => {
     fullName: user.fullName,
     email: user.email,
     company: user.company,
+    phone: user.phone,
     title: user.title,
     registeredAt: user.registeredAt,
     emailSent: user.emailSent,
